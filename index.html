@@ -202,9 +202,9 @@
                   <span>Passport</span>
                   <span id="menu-passport-count" class="pill-mini-count">0/195</span>
                 </button>
-                <button id="btn-open-ai-modal" class="btn-ai-pill" type="button" title="Configure Never-Repeat & Live AI Question Bank">
+                <button id="btn-open-ai-modal" class="btn-ai-pill" type="button" title="Configure Live AI Questions">
                   <span aria-hidden="true">✨</span>
-                  <span id="ai-pill-label">Endless Bank</span>
+                  <span id="ai-pill-label">AI Questions</span>
                 </button>
               </div>
             </div>
@@ -260,12 +260,6 @@
               <p class="daily-charter-copy">
                 Every explorer around the world charts the exact same 7 destinations today—rising in difficulty from Apprentice to Grand Explorer.
               </p>
-
-              <ul class="daily-highlights">
-                <li><strong>7 Shared Stops</strong> across the globe</li>
-                <li><strong>100 pts / stop</strong> (−3 pts per second)</li>
-                <li><strong>One Attempt</strong> resets at midnight</li>
-              </ul>
             </div>
 
             <!-- Shown when player has NOT attempted today's Daily Challenge -->
@@ -969,12 +963,12 @@
       <div class="card-corner br"></div>
 
       <div class="modal-header">
-        <h2 id="ai-modal-title" class="modal-title">✨ Endless &amp; AI Question Bank</h2>
+        <h2 id="ai-modal-title" class="modal-title">✨ AI Question Settings</h2>
         <button id="btn-close-ai-modal" class="btn-icon" type="button" aria-label="Close settings">✕</button>
       </div>
 
       <p class="modal-intro">
-        <strong>Never-Repeat Protection</strong> is always active across all <strong>195 countries</strong> (5,020+ curated questions + endless dynamic geography synthesis). Enable live <strong>Gemini AI</strong> to generate fresh questions across <strong>Solo Unlimited</strong>, <strong>Daily Challenge</strong> (shared &amp; cached once per day), and <strong>Group Mode</strong> (shared per room or unique per player).
+        <strong>Never-Repeat Protection</strong> is always active across all <strong>195 countries</strong> (5,020+ curated questions + dynamic geography synthesis). Enable live <strong>Gemini AI</strong> to generate fresh questions across <strong>Solo Unlimited</strong>, <strong>Daily Challenge</strong> (shared &amp; cached once per day), and <strong>Group Mode</strong> (shared per room or unique per player).
       </p>
 
       <div class="modal-stat-row">
@@ -992,7 +986,7 @@
       <div class="modal-field-group">
         <label class="field-label" for="input-ai-key">Gemini API Key (saved locally in your browser)</label>
         <input id="input-ai-key" class="parchment-input" type="password" placeholder="AIza... (optional if GEMINI_API_KEY is set on server)" autocomplete="off" />
-        <p id="ai-status-note" class="modal-note">Fallback to the 5,020+ endless local bank is automatic if offline or no key is set.</p>
+        <p id="ai-status-note" class="modal-note">Fallback to the 5,020+ local question bank is automatic if offline or no key is set.</p>
       </div>
 
       <div class="modal-actions">

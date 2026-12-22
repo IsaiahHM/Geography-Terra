@@ -902,7 +902,7 @@
         if (this.aiStatusNote) {
           this.aiStatusNote.textContent = qe.ai.serverHasKey
             ? 'Server GEMINI_API_KEY detected! Live AI generation works immediately when enabled.'
-            : 'Paste a Gemini API key to enable live AI generation, or enjoy the 5,020+ endless zero-repeat local bank offline.';
+            : 'Paste a Gemini API key to enable live AI generation, or enjoy the 5,020+ zero-repeat local question bank offline.';
         }
       }
       this.aiModal.classList.remove('hidden');
@@ -919,7 +919,7 @@
         this.btnOpenAiModal.classList.toggle('is-ai-active', aiActive);
       }
       if (this.aiPillLabel) {
-        this.aiPillLabel.textContent = aiActive ? 'AI Bank Active' : 'Endless Bank';
+        this.aiPillLabel.textContent = aiActive ? 'AI Active' : 'AI Questions';
       }
     }
 
