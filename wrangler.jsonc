@@ -1,0 +1,27 @@
+{
+  "name": "geography-terra",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DAILY_BOARD", "class_name": "DailyBoardDO" },
+      { "name": "GROUP_ROOM", "class_name": "GroupRoomDO" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DailyBoardDO", "GroupRoomDO"]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

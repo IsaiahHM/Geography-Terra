@@ -1,0 +1,14 @@
+# Exclude server-side & repository files from public static assets
+src/
+server.rb
+start.sh
+wrangler.jsonc
+README.md
+.git/
+.gitignore
+.assetsignore
+.DS_Store
+.env
+.env.local
+data/daily-scores.json
+data/daily-ai-cache.json
