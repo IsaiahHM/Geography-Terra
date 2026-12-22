@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Incognita — Grand Cartographic Geography Expedition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Procedural vellum texture SVG definitions -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="vellum-noise" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="
+          0.35 0 0 0 0.25
+          0.25 0 0 0 0.16
+          0.12 0 0 0 0.06
+          0    0 0 0.14 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Aged Parchment Atmosphere & Baroque Engraved Frame -->
+  <div class="parchment-backdrop" aria-hidden="true">
+    <div class="parchment-grain"></div>
+    <div class="parchment-vignette"></div>
+
+    <!-- Outer Baroque Double Cartouche Border -->
+    <svg class="baroque-frame" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <!-- Outer heavy inked border -->
+      <rect x="18" y="18" width="1404" height="864" rx="18" ry="18" fill="none" stroke="#2d190c" stroke-width="3.5" opacity="0.72" />
+      <rect x="27" y="27" width="1386" height="846" rx="14" ry="14" fill="none" stroke="#5b391e" stroke-width="1.4" opacity="0.62" />
+      <rect x="33" y="33" width="1374" height="834" rx="11" ry="11" fill="none" stroke="#2d190c" stroke-width="2" stroke-dasharray="14 4 2 4" opacity="0.42" />
+    </svg>
+
+    <!-- Corner Baroque Scrolls & Nautical Etchings (inspired by 17th-century copperplate cartouches) -->
+    <!-- Top-Left Scroll -->
+    <svg class="corner-ornament corner-tl" viewBox="0 0 180 180" fill="none">
+      <path d="M16 140 C16 70, 26 30, 88 20 C120 15, 148 20, 165 16" stroke="#2a160a" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M24 128 C26 76, 36 42, 86 30 C114 24, 138 28, 152 24" stroke="#5c391e" stroke-width="1.5"/>
+      <path d="M22 68 C44 68, 56 54, 52 38 C49 28, 36 28, 34 38 C32 46, 40 50, 44 45" stroke="#2a160a" stroke-width="2.2" fill="none"/>
+      <path d="M62 24 C66 42, 82 48, 94 40 C102 34, 98 22, 90 24" stroke="#3c2210" stroke-width="1.8"/>
+      <circle cx="43" cy="43" r="3" fill="#3c2210"/>
+      <path d="M18 96 C34 92, 42 82, 38 72" stroke="#4d2e17" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Top-Right Scroll -->
+    <svg class="corner-ornament corner-tr" viewBox="0 0 180 180" fill="none">
+      <g transform="translate(180,0) scale(-1,1)">
+        <path d="M16 140 C16 70, 26 30, 88 20 C120 15, 148 20, 165 16" stroke="#2a160a" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M24 128 C26 76, 36 42, 86 30 C114 24, 138 28, 152 24" stroke="#5c391e" stroke-width="1.5"/>
+        <path d="M22 68 C44 68, 56 54, 52 38 C49 28, 36 28, 34 38 C32 46, 40 50, 44 45" stroke="#2a160a" stroke-width="2.2" fill="none"/>
+        <path d="M62 24 C66 42, 82 48, 94 40 C102 34, 98 22, 90 24" stroke="#3c2210" stroke-width="1.8"/>
+        <circle cx="43" cy="43" r="3" fill="#3c2210"/>
+        <path d="M18 96 C34 92, 42 82, 38 72" stroke="#4d2e17" stroke-width="1.5"/>
+      </g>
+    </svg>
+
+    <!-- Bottom-Left Coral, Shells & Netting Etching -->
+    <svg class="corner-ornament corner-bl" viewBox="0 0 280 220" fill="none">
+      <!-- Coral branches -->
+      <path d="M28 202 C30 160, 24 120, 18 82 M28 156 C44 134, 54 106, 68 86 M40 138 C36 116, 40 94, 46 74 M52 114 C66 106, 76 96, 86 80 M24 130 C16 114, 14 96, 10 82" stroke="#2d190c" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+      <!-- Engraved Scallop & Nautilus Shells -->
+      <g stroke="#2a160a" stroke-width="1.6" fill="#d7be8f" fill-opacity="0.45" opacity="0.82">
+        <!-- Nautilus spiral -->
+        <path d="M88 186 C72 186, 62 172, 66 156 C70 140, 88 134, 102 142 C114 148, 118 164, 110 176 C103 185, 90 186, 84 178 C78 171, 80 160, 88 157 C95 154, 100 160, 97 167 C95 171, 90 171, 89 167"/>
+        <!-- Scallop fan -->
+        <path d="M120 192 C118 172, 134 156, 152 158 C168 160, 178 176, 172 192 Z"/>
+        <path d="M146 192 L132 162 M146 192 L144 158 M146 192 L156 159 M146 192 L166 168" stroke-width="1.1"/>
+        <!-- Spire shell -->
+        <path d="M48 194 L62 128 L76 192 Z"/>
+        <path d="M54 166 L70 164 M57 150 L68 148 M52 180 L73 178" stroke-width="1.1"/>
+      </g>
+      <!-- Draped nautical rope/netting -->
+      <path d="M18 194 Q112 214 235 198" stroke="#2d190c" stroke-width="2.6" opacity="0.68"/>
+      <path d="M22 198 Q114 218 228 202" stroke="#5c391e" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65"/>
+    </svg>
+
+    <!-- Bottom-Right Engraved Sailing Galleon & Compass Filigree -->
+    <svg class="corner-ornament corner-br" viewBox="0 0 300 240" fill="none">
+      <!-- Tall ship etching -->
+      <g stroke="#2a160a" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+        <!-- Hull -->
+        <path d="M118 188 Q168 204 238 192 L254 162 L236 164 L228 172 L134 172 L120 162 Z" fill="#c7a772" fill-opacity="0.38" stroke-width="2.2"/>
+        <path d="M128 179 Q174 188 242 178" stroke-width="1.3"/>
+        <path d="M132 185 Q176 194 238 185" stroke-width="1.1"/>
+        <!-- Bowsprit -->
+        <path d="M124 166 L68 134" stroke-width="2.2"/>
+        <!-- Main Mast & Ratlines -->
+        <path d="M196 172 L192 44" stroke-width="2.8"/>
+        <path d="M150 172 L148 76" stroke-width="2.1"/>
+        <!-- Rigging lines -->
+        <path d="M192 48 L74 138 M192 64 L148 78 M192 52 L248 164 M148 80 L232 164 M192 92 L124 164" stroke-width="0.95" opacity="0.8"/>
+        <!-- Shroud ladder -->
+        <path d="M186 172 L190 74 M204 172 L196 74" stroke-width="1.1"/>
+        <path d="M187 156 L202 156 M188 140 L201 140 M189 124 L200 124 M189 108 L199 108 M190 92 L198 92" stroke-width="0.85"/>
+        <!-- Billowing Sails -->
+        <path d="M154 88 Q186 80 222 86 Q210 116 218 144 Q182 136 150 144 Q162 116 154 88 Z" fill="#ead8b2" fill-opacity="0.45" stroke-width="1.6"/>
+        <path d="M114 102 Q142 96 168 100 Q158 122 164 146 Q138 140 110 146 Q120 124 114 102 Z" fill="#ead8b2" fill-opacity="0.4" stroke-width="1.4"/>
+        <!-- Pennant flag -->
+        <path d="M192 44 Q174 38 158 44 Q172 50 192 50" fill="#8f2d1e" fill-opacity="0.45" stroke-width="1.2"/>
+        <!-- Sea ripples under keel -->
+        <path d="M84 204 Q118 198 152 204 T224 204 T274 202" stroke-width="1.3" opacity="0.65"/>
+        <path d="M102 212 Q144 207 188 212 T262 211" stroke-width="1.0" opacity="0.5"/>
+      </g>
+    </svg>
+
+    <!-- Top Center Zephyr / Wind-Rose Cartouche Crest -->
+    <svg class="top-crest" viewBox="0 0 340 62" fill="none">
+      <path d="M20 34 Q88 16 146 28 Q170 8 194 28 Q252 16 320 34" stroke="#2d190c" stroke-width="2" opacity="0.65"/>
+      <path d="M52 40 Q112 28 154 34 Q170 22 186 34 Q228 28 288 40" stroke="#5c391e" stroke-width="1.2" opacity="0.55"/>
+      <!-- Tiny wind rays -->
+      <path d="M148 26 L104 48 M152 30 L118 52 M192 26 L236 48 M188 30 L222 52" stroke="#4a2c16" stroke-width="1" stroke-dasharray="6 3" opacity="0.5"/>
+      <polygon points="170,6 176,20 190,26 176,32 170,46 164,32 150,26 164,20" fill="#c48f2a" fill-opacity="0.55" stroke="#2d190c" stroke-width="1.4"/>
+      <circle cx="170" cy="26" r="3.5" fill="#2d190c"/>
+    </svg>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app" class="app-shell state-menu">
+    <!-- Top Expedition HUD (shown during active voyage & summary) -->
+    <header id="hud" class="hud hidden" aria-label="Expedition status">
+      <div class="hud-left">
+        <button id="btn-home" class="btn-icon-text" type="button" title="Return to Region Selection">
+          <span class="compass-mini" aria-hidden="true">✦</span>
+          <span>Atlas Menu</span>
+        </button>
+        <div class="hud-region-pill" id="hud-region-label">Whole Globe</div>
+        <div class="hud-diff-pill diff-medium" id="hud-difficulty-label">Medium</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="voyage-track" id="voyage-track" aria-label="Voyage progress out of 7 questions">
+          <!-- Populated dynamically with 7 antique medallions -->
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="score-pill" id="hud-score">
+          <span class="score-label">Charted</span>
+          <span class="score-value"><strong id="score-num">0</strong> / 7</span>
+        </div>
+        <div class="points-pill" id="hud-points" title="Total expedition points (max 700)">
+          <span class="points-label">Points</span>
+          <span class="points-value"><strong id="points-num">0</strong></span>
+        </div>
+        <button id="btn-sound" class="btn-icon" type="button" title="Toggle expedition sounds" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Globe Stage -->
+    <main class="stage">
+      <!-- 3D Antique Orthographic Globe Canvas -->
+      <div class="globe-viewport" id="globe-viewport">
+        <canvas id="globe-canvas" aria-label="Interactive 3D antique world globe"></canvas>
+
+        <!-- Floating Navigation Banner during spin & zoom -->
+        <div id="nav-banner" class="nav-banner hidden" role="status" aria-live="polite">
+          <div class="nav-banner-inner">
+            <span class="nav-step-tag" id="nav-step-tag">STOP I OF VII</span>
+            <h2 class="nav-headline" id="nav-headline">Spinning the Astrolabe Globe…</h2>
+            <p class="nav-coords" id="nav-coords">Charting bearing across the seven seas</p>
+          </div>
+        </div>
+
+        <!-- Zoomed Country Plate (shown beneath globe during question) -->
+        <div id="globe-caption" class="globe-caption hidden">
+          <div class="globe-caption-country" id="caption-country">Jamaica</div>
+          <div class="globe-caption-meta">
+            <span id="caption-continent">North America</span>
+            <span class="dot">•</span>
+            <span id="caption-coords">18.1° N, 77.3° W</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU OVERLAY: Title & Continent / Whole Globe Selector -->
+      <section id="menu-panel" class="menu-panel" aria-label="Choose your expedition region">
+        <div class="cartouche-card menu-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="title-block">
+            <div class="title-top-row">
+              <p class="eyebrow">Anno Domini • Grand Cartographic Challenge</p>
+              <button id="btn-open-ai-modal" class="btn-ai-pill" type="button" title="Configure Never-Repeat & Live AI Question Bank">
+                <span aria-hidden="true">✨</span>
+                <span id="ai-pill-label">Endless Bank</span>
+              </button>
+            </div>
+            <h1 class="game-title">Terra Incognita</h1>
+            <p class="game-subtitle">
+              Spin the antique globe across seven uncharted destinations.
+            </p>
+          </div>
+
+          <!-- Expedition Mode Switcher: Daily Challenge vs Unlimited -->
+          <div class="mode-switcher" role="tablist" aria-label="Choose game mode">
+            <button
+              type="button"
+              id="tab-daily"
+              class="mode-tab selected"
+              role="tab"
+              aria-selected="true"
+              data-mode="daily"
+            >
+              <span class="mode-tab-top">
+                <span class="mode-tab-icon" aria-hidden="true">☀</span>
+                <span class="mode-tab-title">Daily Challenge</span>
+                <span id="daily-tab-badge" class="mode-tab-badge">1 / Day</span>
+              </span>
+              <span class="mode-tab-sub">Same 7 global stops for all explorers</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-unlimited"
+              class="mode-tab"
+              role="tab"
+              aria-selected="false"
+              data-mode="unlimited"
+            >
+              <span class="mode-tab-top">
+                <span class="mode-tab-icon" aria-hidden="true">🧭</span>
+                <span class="mode-tab-title">Unlimited</span>
+                <span class="mode-tab-badge">Free Play</span>
+              </span>
+              <span class="mode-tab-sub">Pick any continent &amp; difficulty</span>
+            </button>
+          </div>
+
+          <!-- DAILY CHALLENGE VIEW -->
+          <div id="daily-mode-view" class="daily-mode-view">
+            <div class="daily-charter">
+              <div class="daily-charter-header">
+                <span class="daily-date-pill" id="daily-date-label">Today's Voyage</span>
+              </div>
+              <h2 class="daily-charter-title">The Global Daily Voyage</h2>
+              <p class="daily-charter-copy">
+                Every explorer around the world charts the exact same 7 destinations today—rising in difficulty from Apprentice to Grand Explorer.
+              </p>
+
+              <ul class="daily-highlights">
+                <li><strong>7 Shared Stops</strong> across the globe</li>
+                <li><strong>100 pts / stop</strong> (−3 pts per second)</li>
+                <li><strong>One Attempt</strong> resets at midnight</li>
+              </ul>
+            </div>
+
+            <!-- Shown when player has NOT attempted today's Daily Challenge -->
+            <div id="daily-ready-box" class="daily-action-box">
+              <button id="btn-start-daily" class="btn-wax-primary" type="button">
+                <span class="btn-seal" aria-hidden="true">✦</span>
+                <span>Begin Today's Daily Challenge</span>
+              </button>
+              <p class="hint-text">Warning: You only get one Daily Challenge attempt per day</p>
+            </div>
+
+            <!-- Shown when player HAS ALREADY attempted today's Daily Challenge -->
+            <div id="daily-locked-box" class="daily-locked-box hidden">
+              <div class="daily-locked-seal">
+                <div class="daily-locked-badge" id="daily-locked-status">DAILY VOYAGE SEALED</div>
+                <div class="daily-locked-scores">
+                  <span class="daily-locked-pts" id="daily-saved-pts">0 / 700 pts</span>
+                </div>
+                <p class="daily-countdown-line">
+                  Next Daily Voyage in <strong id="daily-countdown">--:--:--</strong>
+                </p>
+              </div>
+
+              <div class="daily-locked-actions">
+                <button id="btn-view-daily-ledger" class="btn-parchment-secondary" type="button">
+                  View Today's Ledger
+                </button>
+                <button id="btn-copy-daily-menu" class="btn-parchment-secondary" type="button">
+                  Copy Result
+                </button>
+              </div>
+
+              <button id="btn-switch-unlimited" class="btn-wax-primary" type="button">
+                <span class="btn-seal" aria-hidden="true">🧭</span>
+                <span>Play Unlimited Mode Instead</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- UNLIMITED MODE VIEW: Solo vs Group (Host / Join) -->
+          <div id="unlimited-mode-view" class="unlimited-mode-view hidden">
+            <!-- Solo / Group Sub-Switcher -->
+            <div id="unlimited-play-switcher" class="play-type-switcher" role="tablist" aria-label="Solo or Group play">
+              <button type="button" id="subtab-solo" class="play-type-btn selected" role="tab" aria-selected="true" data-playtype="solo">
+                <span aria-hidden="true">🧭</span>
+                <span>Solo Expedition</span>
+              </button>
+              <button type="button" id="subtab-group" class="play-type-btn" role="tab" aria-selected="false" data-playtype="group">
+                <span aria-hidden="true">⛵</span>
+                <span>Group Expedition</span>
+              </button>
+            </div>
+
+            <!-- GROUP STEP 0: Host or Join Choice -->
+            <div id="group-choice-view" class="unlimited-step hidden">
+              <div class="section-heading">
+                <span class="rule-line"></span>
+                <span>Sail With a Crew</span>
+                <span class="rule-line"></span>
+              </div>
+              <div class="group-role-grid">
+                <button type="button" id="btn-group-host" class="group-choice-card">
+                  <span class="group-choice-icon" aria-hidden="true">👑</span>
+                  <span class="group-choice-title">Host a Group</span>
+                  <span class="group-choice-desc">Pick the region, question types &amp; difficulty, share a 6-character code, and play along or display the live leaderboard.</span>
+                </button>
+                <button type="button" id="btn-group-join" class="group-choice-card">
+                  <span class="group-choice-icon" aria-hidden="true">🔑</span>
+                  <span class="group-choice-title">Join a Group</span>
+                  <span class="group-choice-desc">Enter a 6-character expedition code from your host to sail synchronized round-by-round with your crew.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- GROUP JOIN FORM: Enter Name + 6-Char Code -->
+            <div id="group-join-view" class="unlimited-step hidden">
+              <div class="selected-region-bar">
+                <span class="selected-region-summary">
+                  <strong class="host-bar-title">Join a Hosted Group</strong>
+                </span>
+                <button id="btn-join-back" class="btn-link-back" type="button">← Back</button>
+              </div>
+
+              <div class="group-form-card">
+                <label class="field-label" for="input-join-name">Your Explorer Name</label>
+                <input id="input-join-name" class="parchment-input" type="text" maxlength="24" placeholder="e.g. Magellan" autocomplete="off" />
+
+                <label class="field-label" for="input-join-code">6-Character Group Code</label>
+                <input id="input-join-code" class="parchment-input code-input" type="text" maxlength="6" placeholder="A7K4P9" autocomplete="off" spellcheck="false" />
+
+                <p id="join-error" class="form-error hidden" role="alert"></p>
+
+                <button id="btn-submit-join" class="btn-wax-primary" type="button">
+                  <span class="btn-seal" aria-hidden="true">🔑</span>
+                  <span>Join Group Expedition</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- GROUP LOBBY: 6-Char Code, Host Role Toggle, Crew Roster & Launch -->
+            <div id="group-lobby-view" class="unlimited-step hidden">
+              <div class="lobby-code-banner">
+                <div class="lobby-code-left">
+                  <span class="lobby-code-eyebrow">Expedition Room Code</span>
+                  <div class="lobby-code-value" id="lobby-code-display">------</div>
+                </div>
+                <button id="btn-copy-room-code" class="btn-parchment-secondary btn-copy-code" type="button">
+                  Copy Code
+                </button>
+              </div>
+
+              <div class="lobby-settings-pills" id="lobby-settings-pills">
+                <!-- Populated dynamically: Region, Topics, Difficulty, Same/Diff -->
+              </div>
+
+              <!-- Host-Only Controls right while sharing the code -->
+              <div id="lobby-host-controls" class="lobby-host-controls hidden">
+                <div class="host-control-row">
+                  <span class="host-control-label">Host Role:</span>
+                  <div class="mini-toggle-group" role="radiogroup" aria-label="Host participation mode">
+                    <button type="button" id="btn-host-play" class="mini-toggle selected" data-hostplays="true" aria-checked="true">
+                      Play in Game
+                    </button>
+                    <button type="button" id="btn-host-spectate" class="mini-toggle" data-hostplays="false" aria-checked="false">
+                      Leaderboard Only
+                    </button>
+                  </div>
+                </div>
+                <div class="host-control-row">
+                  <span class="host-control-label">Questions:</span>
+                  <div class="mini-toggle-group" role="radiogroup" aria-label="Question distribution">
+                    <button type="button" id="btn-lobby-same-q" class="mini-toggle selected" data-sameq="true" aria-checked="true">
+                      Same for All
+                    </button>
+                    <button type="button" id="btn-lobby-diff-q" class="mini-toggle" data-sameq="false" aria-checked="false">
+                      Different Each
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lobby-crew-box">
+                <div class="lobby-crew-header">
+                  <span>Crew Roster</span>
+                  <span id="lobby-crew-count">1 Explorer</span>
+                </div>
+                <ul id="lobby-crew-list" class="lobby-crew-list"></ul>
+              </div>
+
+              <p id="lobby-error" class="form-error hidden" role="alert"></p>
+
+              <div id="lobby-host-actions" class="lobby-footer-actions hidden">
+                <button id="btn-group-start" class="btn-wax-primary" type="button" disabled>
+                  <span class="btn-seal" aria-hidden="true">✦</span>
+                  <span>Start Group Expedition</span>
+                </button>
+                <p id="lobby-min-hint" class="hint-text">Need 1 more player to start (minimum 2 players)</p>
+                <button id="btn-lobby-leave-host" class="btn-link-back btn-leave-inline" type="button">
+                  Cancel Group
+                </button>
+              </div>
+
+              <div id="lobby-guest-waiting" class="lobby-guest-waiting hidden">
+                <p class="guest-wait-text">Waiting for the Captain to launch the expedition…</p>
+                <button id="btn-lobby-leave-guest" class="btn-link-back btn-leave-inline" type="button">
+                  Leave Crew
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 1: Region / Continent Selection (Used by both Solo & Group Host) -->
+            <div id="unlimited-step-region" class="unlimited-step">
+              <div id="host-step1-bar" class="selected-region-bar hidden">
+                <span class="selected-region-summary">
+                  <strong>👑 Hosting Group</strong>
+                  <span>• Pick the quiz region</span>
+                </span>
+                <button id="btn-host-cancel-step1" class="btn-link-back" type="button">← Back</button>
+              </div>
+
+              <div class="region-selector">
+                <div class="section-heading">
+                  <span class="rule-line"></span>
+                  <span id="step1-heading-text">Step 1 • Choose Your Chart</span>
+                  <span class="rule-line"></span>
+                </div>
+
+                <!-- Whole Globe Hero Option -->
+                <button type="button" class="region-btn region-hero selected" data-region="Whole Globe">
+                  <span class="region-emblem" aria-hidden="true">🧭</span>
+                  <span class="region-info">
+                    <span class="region-name">The Whole Globe</span>
+                    <span class="region-desc">All seven continents — random countries across the entire world</span>
+                  </span>
+                  <span class="region-badge">7 Stops</span>
+                </button>
+
+                <!-- Seven Continents Grid -->
+                <div class="continents-grid" role="radiogroup" aria-label="Select a continent">
+                  <button type="button" class="region-btn" data-region="Africa">
+                    <span class="region-emblem" aria-hidden="true">☀</span>
+                    <span class="region-info">
+                      <span class="region-name">Africa</span>
+                      <span class="region-desc">Savannas, Nile &amp; Sahara</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn" data-region="Asia">
+                    <span class="region-emblem" aria-hidden="true">⛰</span>
+                    <span class="region-info">
+                      <span class="region-name">Asia</span>
+                      <span class="region-desc">Himalayas, Steppes &amp; Isles</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn" data-region="Europe">
+                    <span class="region-emblem" aria-hidden="true">⚓</span>
+                    <span class="region-info">
+                      <span class="region-name">Europe</span>
+                      <span class="region-desc">Fjords, Alps &amp; Seas</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn" data-region="North America">
+                    <span class="region-emblem" aria-hidden="true">⛵</span>
+                    <span class="region-info">
+                      <span class="region-name">North America</span>
+                      <span class="region-desc">Canyons, Lakes &amp; Antilles</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn" data-region="South America">
+                    <span class="region-emblem" aria-hidden="true">🌿</span>
+                    <span class="region-info">
+                      <span class="region-name">South America</span>
+                      <span class="region-desc">Andes, Amazon &amp; Patagonia</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn" data-region="Oceania">
+                    <span class="region-emblem" aria-hidden="true">🐚</span>
+                    <span class="region-info">
+                      <span class="region-name">Oceania</span>
+                      <span class="region-desc">Reefs, Atolls &amp; Outback</span>
+                    </span>
+                  </button>
+                  <button type="button" class="region-btn region-antarctica" data-region="Antarctica">
+                    <span class="region-emblem" aria-hidden="true">❄</span>
+                    <span class="region-info">
+                      <span class="region-name">Antarctica</span>
+                      <span class="region-desc">Polar Ice Shelves, Peaks &amp; Stations</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="menu-footer">
+                <button id="btn-to-topics" class="btn-wax-primary" type="button">
+                  <span>Next: Choose Question Types</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <p class="hint-text">Tip: Drag the globe to inspect regions before continuing</p>
+              </div>
+            </div>
+
+            <!-- STEP 2: Question Types & Difficulty Selection -->
+            <div id="unlimited-step-options" class="unlimited-step hidden">
+              <div class="selected-region-bar">
+                <span class="selected-region-summary">
+                  <span class="selected-region-label">Chart:</span>
+                  <strong id="selected-region-display">The Whole Globe</strong>
+                </span>
+                <button id="btn-back-region" class="btn-link-back" type="button">
+                  ← Change Region
+                </button>
+              </div>
+
+              <div class="topic-selector">
+                <div class="section-heading">
+                  <span class="rule-line"></span>
+                  <span>Step 2 • Choose Question Types</span>
+                  <span class="rule-line"></span>
+                </div>
+
+                <button type="button" id="topic-all" class="topic-btn topic-all selected" data-topic="all" aria-pressed="true">
+                  <span class="topic-icon" aria-hidden="true">✦</span>
+                  <span class="topic-info">
+                    <span class="topic-name">All Geography Types</span>
+                    <span class="topic-desc">A balanced mix of every geography category</span>
+                  </span>
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                </button>
+
+                <div class="topics-grid" role="group" aria-label="Choose one or more geography question types">
+                  <button type="button" class="topic-btn" data-topic="capitals" aria-pressed="false">
+                    <span class="topic-icon" aria-hidden="true">🏛</span>
+                    <span class="topic-info">
+                      <span class="topic-name">Capitals &amp; Cities</span>
+                      <span class="topic-desc">Capitals, ports &amp; cities</span>
+                    </span>
+                    <span class="topic-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button type="button" class="topic-btn" data-topic="water" aria-pressed="false">
+                    <span class="topic-icon" aria-hidden="true">🌊</span>
+                    <span class="topic-info">
+                      <span class="topic-name">Waterways &amp; Coasts</span>
+                      <span class="topic-desc">Rivers, seas, lakes &amp; straits</span>
+                    </span>
+                    <span class="topic-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button type="button" class="topic-btn" data-topic="landforms" aria-pressed="false">
+                    <span class="topic-icon" aria-hidden="true">⛰</span>
+                    <span class="topic-info">
+                      <span class="topic-name">Landforms &amp; Peaks</span>
+                      <span class="topic-desc">Mountains, deserts &amp; isles</span>
+                    </span>
+                    <span class="topic-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button type="button" class="topic-btn" data-topic="borders" aria-pressed="false">
+                    <span class="topic-icon" aria-hidden="true">🧭</span>
+                    <span class="topic-info">
+                      <span class="topic-name">Borders &amp; Extremes</span>
+                      <span class="topic-desc">Neighbors, records &amp; lines</span>
+                    </span>
+                    <span class="topic-check" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <p class="topic-hint" id="topic-hint">Pick one or combine multiple question types</p>
+              </div>
+
+              <div class="difficulty-selector">
+                <div class="section-heading">
+                  <span class="rule-line"></span>
+                  <span>Choose Difficulty</span>
+                  <span class="rule-line"></span>
+                </div>
+
+                <div class="difficulty-grid" role="radiogroup" aria-label="Select difficulty">
+                  <button type="button" class="diff-btn" data-difficulty="easy" aria-checked="false">
+                    <span class="diff-name">Easy</span>
+                    <span class="diff-rank">Apprentice</span>
+                  </button>
+                  <button type="button" class="diff-btn selected" data-difficulty="medium" aria-checked="true">
+                    <span class="diff-name">Medium</span>
+                    <span class="diff-rank">Navigator</span>
+                  </button>
+                  <button type="button" class="diff-btn" data-difficulty="hard" aria-checked="false">
+                    <span class="diff-name">Hard</span>
+                    <span class="diff-rank">Cartographer</span>
+                  </button>
+                  <button type="button" class="diff-btn" data-difficulty="expert" aria-checked="false">
+                    <span class="diff-name">Expert</span>
+                    <span class="diff-rank">Grand Explorer</span>
+                  </button>
+                </div>
+                <p class="difficulty-desc" id="difficulty-desc">
+                  Regional capitals, straits, deserts &amp; notable waterways
+                </p>
+              </div>
+
+              <!-- Extra Group Host Setup Controls (shown only when Hosting a Group) -->
+              <div id="host-step2-options" class="host-step2-options hidden">
+                <div class="host-inline-row">
+                  <label class="host-inline-label" for="input-host-name">Host Name</label>
+                  <input id="input-host-name" class="parchment-input input-compact" type="text" maxlength="24" value="Captain" placeholder="Captain" autocomplete="off" />
+                </div>
+                <div class="host-inline-row">
+                  <span class="host-inline-label">Questions</span>
+                  <div class="mini-toggle-group" role="radiogroup" aria-label="Group question mode">
+                    <button type="button" id="btn-setup-same-q" class="mini-toggle selected" data-setupsameq="true" aria-checked="true">
+                      Same for All
+                    </button>
+                    <button type="button" id="btn-setup-diff-q" class="mini-toggle" data-setupsameq="false" aria-checked="false">
+                      Different Each
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="menu-footer">
+                <button id="btn-start" class="btn-wax-primary" type="button">
+                  <span class="btn-seal" aria-hidden="true">✦</span>
+                  <span id="btn-start-label">Set Sail — Spin the Globe</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION SCROLL PANEL (appears on right side once zoomed into a country) -->
+      <section id="question-panel" class="question-panel hidden" aria-label="Geography question">
+        <div class="cartouche-card question-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="question-header">
+            <div class="question-meta-row">
+              <span class="stop-badge" id="q-stop-badge">DESTINATION I OF VII</span>
+              <div class="question-tags-group">
+                <span class="ai-badge hidden" id="q-ai-tag" title="Generated live by AI Cartographer">✨ AI</span>
+                <span class="topic-tag" id="q-topic-tag">Landforms</span>
+                <span class="continent-tag" id="q-continent-tag">North America</span>
+              </div>
+            </div>
+            <h2 class="country-heading" id="q-country-name">Jamaica</h2>
+            <p class="country-subhead" id="q-country-coords">18.1° N, 77.3° W • Caribbean Sea</p>
+          </div>
+
+          <!-- GROUP FINAL LEADERBOARD (shown only in Group Expedition summary) -->
+          <div id="group-final-board" class="group-final-board hidden">
+            <div class="group-final-header">
+              <span>🏆 Final Crew Standings</span>
+              <span id="group-final-code" class="continent-tag">CODE: ------</span>
+            </div>
+            <ol id="group-final-list" class="group-leaderboard-list"></ol>
+          </div>
+
+          <div class="ornate-divider" aria-hidden="true">
+            <span></span><em>❖</em><span></span>
+          </div>
+
+          <!-- 30-Second Marine Chronometer & Live Points Bar -->
+          <div id="timer-bar-wrap" class="timer-bar-wrap" aria-label="Question countdown timer and available points">
+            <div class="timer-readout">
+              <span class="timer-clock">
+                <span class="timer-icon" aria-hidden="true">⏳</span>
+                <strong id="timer-seconds">30s</strong>
+              </span>
+              <div class="timer-track" aria-hidden="true">
+                <div id="timer-fill" class="timer-fill" style="width: 100%"></div>
+              </div>
+              <span class="timer-points-live" id="timer-points-live">100 pts</span>
+            </div>
+          </div>
+
+          <p class="question-prompt" id="q-prompt">
+            Which mountain range runs across the eastern portion of Jamaica and is famous for its mist-covered coffee slopes?
+          </p>
+
+          <div class="choices-list" id="q-choices" role="group" aria-label="Answer choices">
+            <!-- 4 choice buttons populated dynamically -->
+          </div>
+
+          <!-- Feedback Drawer (shown after user chooses an answer or time expires) -->
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+            <div class="feedback-header">
+              <span class="wax-stamp" id="feedback-stamp">CHARTED TRUE</span>
+              <span class="feedback-points-pill" id="feedback-points">+100 pts</span>
+              <span class="feedback-summary" id="feedback-summary">Well navigated, explorer!</span>
+            </div>
+            <p class="feedback-note" id="feedback-note"></p>
+            <button id="btn-next" class="btn-wax-primary btn-next" type="button">
+              <span id="btn-next-label">Zoom Out &amp; Spin Again</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <!-- Group Wait Strip (shown instead of btn-next during Group rounds) -->
+            <div id="group-wait-strip" class="group-wait-strip hidden">
+              <div class="group-wait-top">
+                <span id="group-wait-status" class="group-wait-status">⏳ Waiting for all explorers to answer…</span>
+                <button id="btn-group-force-next" class="btn-link-back hidden" type="button">Next Stop Now →</button>
+              </div>
+              <div id="group-wait-chips" class="group-wait-chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOST LEADERBOARD-ONLY DISPLAY PANEL (shown for spectator Host during Group rounds) -->
+      <section id="host-board-panel" class="question-panel hidden" aria-label="Live group leaderboard">
+        <div class="cartouche-card host-board-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="host-board-header">
+            <div class="question-meta-row">
+              <span class="stop-badge" id="hb-stop-badge">STOP I OF VII</span>
+              <span class="continent-tag" id="hb-code-tag">CODE: ------</span>
+            </div>
+            <h2 class="country-heading">Live Fleet Leaderboard</h2>
+            <p class="country-subhead" id="hb-subhead">Waiting for explorers to answer…</p>
+          </div>
+
+          <!-- Shown when "Same Questions" is enabled so Host screen mirrors the current shared question -->
+          <div id="hb-shared-question" class="hb-shared-question hidden">
+            <div class="hb-shared-meta">
+              <strong id="hb-shared-country">Destination</strong>
+              <div class="question-tags-group">
+                <span class="ai-badge hidden" id="hb-ai-tag" title="Generated live by AI Cartographer">✨ AI</span>
+                <span id="hb-shared-topic" class="topic-tag">Topic</span>
+              </div>
+            </div>
+            <p id="hb-shared-prompt" class="hb-shared-prompt"></p>
+          </div>
+
+          <div class="ornate-divider" aria-hidden="true">
+            <span></span><em>🏆</em><span></span>
+          </div>
+
+          <div class="hb-progress-row">
+            <span id="hb-answered-pill" class="hb-answered-pill">0 / 0 Answered</span>
+            <button id="btn-hb-next" class="btn-link-back hidden" type="button">Next Stop Now →</button>
+          </div>
+
+          <ol id="hb-leaderboard-list" class="group-leaderboard-list"></ol>
+        </div>
+      </section>
+
+      <!-- EXPEDITION COMPLETE / SCORE LEDGER -->
+      <section id="summary-panel" class="summary-panel hidden" aria-label="Expedition summary and score">
+        <div class="cartouche-card summary-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="summary-top">
+            <p class="eyebrow" id="summary-region-eyebrow">Expedition Ledger • Whole Globe</p>
+            <h2 class="summary-title" id="summary-rank">Master Navigator</h2>
+
+            <div class="score-emblem" aria-label="Final score">
+              <div class="score-ring">
+                <span class="score-big" id="summary-score-big">6</span>
+                <span class="score-slash">/ 7</span>
+              </div>
+              <div class="summary-points-box">
+                <span class="summary-points-label">Expedition Score</span>
+                <span class="summary-points-value"><strong id="summary-points-total">580</strong> <span>/ 700 pts</span></span>
+              </div>
+            </div>
+
+            <p class="summary-flavor" id="summary-flavor">
+              Your astrolabe held true across distant oceans and mountain ranges.
+            </p>
+          </div>
+
+          <!-- DAILY CHALLENGE OCEAN CROSSING SAILBOAT VISUALIZATION -->
+          <div id="daily-ocean-crossing" class="ocean-crossing hidden" aria-label="Ocean voyage percentile chart">
+            <div class="ocean-header-row">
+              <span class="ocean-title">Ocean Crossing • Global Fleet Standing</span>
+              <span class="ocean-pct-badge" id="ocean-pct-badge">0%</span>
+            </div>
+
+            <div class="ocean-stage">
+              <!-- Engraved sky, distant shores, compass ticks, and animated waves -->
+              <svg class="ocean-scene-svg" viewBox="0 0 600 124" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sky-parchment" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f6ebd0" />
+                    <stop offset="100%" stop-color="#e7d0a0" />
+                  </linearGradient>
+                  <linearGradient id="sea-parchment" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d2ba8a" />
+                    <stop offset="55%" stop-color="#bda06d" />
+                    <stop offset="100%" stop-color="#9e7d4b" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Sky & Sea horizon -->
+                <rect x="0" y="0" width="600" height="72" fill="url(#sky-parchment)" />
+                <rect x="0" y="72" width="600" height="52" fill="url(#sea-parchment)" />
+                <line x1="0" y1="72" x2="600" y2="72" stroke="#5c3a1e" stroke-width="1.2" opacity="0.55" />
+
+                <!-- Faint decorative rhumb sunbeams in sky -->
+                <g stroke="#7a532d" stroke-width="0.7" opacity="0.16">
+                  <line x1="300" y1="72" x2="80" y2="0" />
+                  <line x1="300" y1="72" x2="200" y2="0" />
+                  <line x1="300" y1="72" x2="300" y2="0" />
+                  <line x1="300" y1="72" x2="400" y2="0" />
+                  <line x1="300" y1="72" x2="520" y2="0" />
+                </g>
+
+                <!-- Left Shore: Home Port (0%) -->
+                <path d="M0 78 L0 48 Q16 44 26 54 Q34 62 46 69 L54 78 Z" fill="#8b6136" stroke="#2d190c" stroke-width="1.4" />
+                <!-- Tiny engraved lighthouse on left shore -->
+                <rect x="13" y="34" width="6" height="17" fill="#f3e5c5" stroke="#2d190c" stroke-width="1.1" />
+                <polygon points="11,34 16,28 21,34" fill="#8f291c" stroke="#2d190c" stroke-width="1" />
+                <circle cx="16" cy="31" r="1.4" fill="#f4d078" />
+
+                <!-- Right Shore: Terra Nova Harbor (100%) -->
+                <path d="M600 78 L600 44 Q584 42 574 52 Q564 62 552 70 L544 78 Z" fill="#8b6136" stroke="#2d190c" stroke-width="1.4" />
+                <!-- Golden compass beacon on right shore -->
+                <polygon points="582,22 585,30 593,32 585,34 582,42 579,34 571,32 579,30" fill="#d9a438" stroke="#2d190c" stroke-width="1" />
+
+                <!-- Engraved antique wave ridges -->
+                <g class="ocean-waves-back" stroke="#4e3017" stroke-width="1.05" fill="none" opacity="0.34">
+                  <path d="M-20 84 Q10 79 40 84 T100 84 T160 84 T220 84 T280 84 T340 84 T400 84 T460 84 T520 84 T580 84 T640 84" />
+                  <path d="M-10 96 Q20 91 50 96 T110 96 T170 96 T230 96 T290 96 T350 96 T410 96 T470 96 T530 96 T590 96 T650 96" />
+                </g>
+                <g class="ocean-waves-front" stroke="#3b220f" stroke-width="1.15" fill="none" opacity="0.4">
+                  <path d="M-30 107 Q0 102 30 107 T90 107 T150 107 T210 107 T270 107 T330 107 T390 107 T450 107 T510 107 T570 107 T630 107" />
+                </g>
+              </svg>
+
+              <!-- Sailing Lane Track (aligned cleanly between Home Port 0% and Terra Nova 100%) -->
+              <div class="ocean-lane">
+                <!-- Dashed Crimson Wake Trail following the sailboat -->
+                <div class="ocean-wake-track" aria-hidden="true">
+                  <div id="ocean-wake-fill" class="ocean-wake-fill" style="width: 0%"></div>
+                </div>
+
+                <!-- Animated Engraved Tall Sailboat -->
+                <div id="ocean-ship" class="ocean-ship" style="left: 0%">
+                  <div class="ocean-ship-tag" id="ocean-ship-tag">0%</div>
+                  <svg class="ocean-ship-svg" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+                    <!-- Main & fore masts -->
+                    <line x1="33" y1="7" x2="33" y2="40" stroke="#2a160a" stroke-width="2.1" stroke-linecap="round" />
+                    <line x1="21" y1="15" x2="21" y2="40" stroke="#2a160a" stroke-width="1.7" stroke-linecap="round" />
+                    <!-- Bowsprit pointing right (direction of sail!) -->
+                    <line x1="46" y1="38" x2="60" y2="30" stroke="#2a160a" stroke-width="1.9" stroke-linecap="round" />
+                    <!-- Rigging stays -->
+                    <line x1="33" y1="9" x2="58" y2="31" stroke="#4a2c16" stroke-width="0.9" />
+                    <line x1="33" y1="10" x2="10" y2="38" stroke="#4a2c16" stroke-width="0.9" />
+                    <!-- Crimson fluttering pennant -->
+                    <path d="M33 7 Q42 5 49 8 Q41 11 33 11 Z" fill="#9c2b1c" stroke="#2a160a" stroke-width="0.9" />
+                    <!-- Billowing cream main sail -->
+                    <path d="M27 14 Q41 14 45 25 Q42 34 26 35 Q31 25 27 14 Z" fill="#fbf0d5" stroke="#2a160a" stroke-width="1.4" />
+                    <!-- Fore sail -->
+                    <path d="M15 20 Q25 20 28 28 Q25 34 15 35 Q19 28 15 20 Z" fill="#f5e4be" stroke="#2a160a" stroke-width="1.3" />
+                    <!-- Jib sail -->
+                    <path d="M44 21 Q53 26 55 33 L45 34 Z" fill="#f7e9c7" stroke="#2a160a" stroke-width="1.1" />
+                    <!-- Carved wooden galleon hull -->
+                    <path d="M9 38 L52 38 L46 47 Q30 50 14 47 Z" fill="#6e3e1b" stroke="#221107" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M13 42 Q30 44 48 42" stroke="#d8ad56" stroke-width="1.2" />
+                    <!-- Tiny water foam beneath keel -->
+                    <path d="M8 50 Q20 47 32 50 T54 50" stroke="#fbf0d5" stroke-width="1.6" stroke-linecap="round" opacity="0.82" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Distance scale markers along bottom -->
+              <div class="ocean-scale" aria-hidden="true">
+                <span>Home Port · 0%</span>
+                <span>25%</span>
+                <span>50%</span>
+                <span>75%</span>
+                <span>100% · Terra Nova</span>
+              </div>
+            </div>
+
+            <p class="ocean-caption" id="ocean-caption">
+              Charting your ship’s course across today’s fleet…
+            </p>
+          </div>
+
+          <!-- GROUP FINAL LEADERBOARD (shown only in Group Expedition summary) -->
+          <div id="group-final-board" class="group-final-board hidden">
+            <div class="group-final-header">
+              <span>🏆 Final Crew Standings</span>
+              <span id="group-final-code" class="continent-tag">CODE: ------</span>
+            </div>
+            <ol id="group-final-list" class="group-leaderboard-list"></ol>
+          </div>
+
+          <div class="ornate-divider" aria-hidden="true">
+            <span></span><em>⚓</em><span></span>
+          </div>
+
+          <div class="log-section">
+            <h3 class="log-heading">Captain's Voyage Log</h3>
+            <ol class="voyage-log" id="voyage-log">
+              <!-- Populated dynamically with all 7 stops -->
+            </ol>
+          </div>
+
+          <p class="daily-summary-meta hidden" id="daily-summary-meta">
+            Daily Challenge complete • Next Daily Voyage in <strong id="summary-daily-countdown">--:--:--</strong>
+          </p>
+
+          <div class="summary-actions" id="summary-actions-unlimited">
+            <button id="btn-replay" class="btn-wax-primary" type="button">
+              <span class="btn-seal" aria-hidden="true">✦</span>
+              <span>Embark Again</span>
+            </button>
+            <button id="btn-change-region" class="btn-parchment-secondary" type="button">
+              Choose Mode &amp; Region
+            </button>
+          </div>
+
+          <div class="summary-actions hidden" id="summary-actions-daily">
+            <button id="btn-copy-daily-summary" class="btn-wax-primary" type="button">
+              <span class="btn-seal" aria-hidden="true">📜</span>
+              <span id="btn-copy-daily-label">Copy Daily Result</span>
+            </button>
+            <button id="btn-summary-unlimited" class="btn-parchment-secondary" type="button">
+              Play Unlimited Mode
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Endless Question Bank & Optional Live AI Cartographer Modal -->
+  <div id="ai-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="cartouche-card modal-card">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header">
+        <h2 id="ai-modal-title" class="modal-title">✨ Endless &amp; AI Question Bank</h2>
+        <button id="btn-close-ai-modal" class="btn-icon" type="button" aria-label="Close settings">✕</button>
+      </div>
+
+      <p class="modal-intro">
+        <strong>Never-Repeat Protection</strong> is always active across all <strong>195 countries</strong> (5,020+ curated questions + endless dynamic geography synthesis). Enable live <strong>Gemini AI</strong> to generate fresh questions across <strong>Solo Unlimited</strong>, <strong>Daily Challenge</strong> (shared &amp; cached once per day), and <strong>Group Mode</strong> (shared per room or unique per player).
+      </p>
+
+      <div class="modal-stat-row">
+        <span>Unique questions explored (never repeated):</span>
+        <strong id="ai-seen-count">0</strong>
+      </div>
+
+      <div class="modal-toggle-row">
+        <label class="modal-switch-label" for="chk-ai-enabled">
+          <input id="chk-ai-enabled" type="checkbox" />
+          <span>Enable Live AI Question Generator (Gemini)</span>
+        </label>
+      </div>
+
+      <div class="modal-field-group">
+        <label class="field-label" for="input-ai-key">Gemini API Key (saved locally in your browser)</label>
+        <input id="input-ai-key" class="parchment-input" type="password" placeholder="AIza... (optional if GEMINI_API_KEY is set on server)" autocomplete="off" />
+        <p id="ai-status-note" class="modal-note">Fallback to the 5,020+ endless local bank is automatic if offline or no key is set.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-save-ai" class="btn-wax-primary" type="button">Save Settings</button>
+        <button id="btn-reset-seen" class="btn-parchment-secondary" type="button">Reset Seen History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Self-Contained Libraries & Data -->
+  <script src="lib/d3-array.min.js"></script>
+  <script src="lib/d3-geo.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <script src="data/world-topo.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/questions-extra-countries.js"></script>
+  <script src="data/questions-extra-topics.js"></script>
+  <script src="data/all-195-countries.js"></script>
+  <script src="data/world-bank-builder.js"></script>
+  <script src="js/question-engine.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Runtime state & caches
+data/daily-scores.json
+data/daily-ai-cache.json
+
+# Environment / secrets
+.env
+.env.local
