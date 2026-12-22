@@ -494,7 +494,8 @@
     }
 
     isReady() {
-      return this.enabled && (Boolean(this.apiKey) || this.serverHasKey);
+      if (this.serverHasKey) return true;
+      return this.enabled && Boolean(this.apiKey);
     }
 
     configure(enabled, apiKey) {
