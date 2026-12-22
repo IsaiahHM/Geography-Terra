@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="ocean" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#f6e7c4"/>
+      <stop offset="55%" stop-color="#dfc38e"/>
+      <stop offset="100%" stop-color="#b58d52"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d284"/>
+      <stop offset="50%" stop-color="#b98324"/>
+      <stop offset="100%" stop-color="#69420a"/>
+    </linearGradient>
+    <clipPath id="globeClip">
+      <circle cx="32" cy="32" r="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer brass bezel & dark sepia rim -->
+  <circle cx="32" cy="32" r="30.5" fill="#2d190c"/>
+  <circle cx="32" cy="32" r="28.5" fill="url(#brass)"/>
+  <circle cx="32" cy="32" r="25.2" fill="#2d190c"/>
+
+  <!-- Antique parchment globe sphere -->
+  <circle cx="32" cy="32" r="24" fill="url(#ocean)"/>
+
+  <!-- Graticule lines & engraved continent silhouettes -->
+  <g clip-path="url(#globeClip)">
+    <g stroke="#5b391e" stroke-width="0.9" fill="none" opacity="0.45">
+      <ellipse cx="32" cy="32" rx="11" ry="24"/>
+      <ellipse cx="32" cy="32" rx="19" ry="24"/>
+      <line x1="8" y1="32" x2="56" y2="32"/>
+      <path d="M10 21 Q32 25 54 21"/>
+      <path d="M10 43 Q32 39 54 43"/>
+    </g>
+
+    <!-- Stylized antique landmass continents -->
+    <g fill="#a4743c" stroke="#3b220f" stroke-width="1.1" stroke-linejoin="round">
+      <!-- Americas-inspired left landmass -->
+      <path d="M11 16 Q18 14 23 19 Q21 25 18 28 Q23 32 25 38 Q22 45 18 49 Q14 44 14 37 Q10 31 11 23 Z"/>
+      <!-- Europe/Africa-inspired center-right landmass -->
+      <path d="M31 14 Q40 13 46 18 Q49 23 44 27 Q48 31 45 40 Q40 48 35 46 Q33 38 30 33 Q32 27 29 22 Z"/>
+      <!-- Highlighted crimson destination pin landmass -->
+      <path d="M35 24 Q40 23 42 27 Q39 30 35 29 Z" fill="#9c2b1c" stroke="#2d190c" stroke-width="0.9"/>
+    </g>
+
+    <!-- Subtle spherical highlight -->
+    <ellipse cx="23" cy="21" rx="9" ry="6" fill="#fff7e2" opacity="0.22" transform="rotate(-25 23 21)"/>
+  </g>
+
+  <!-- Cardinal brass compass ticks -->
+  <g fill="#f6e7c4" stroke="#2d190c" stroke-width="0.7">
+    <polygon points="32,2.5 34.2,7.2 29.8,7.2"/>
+    <polygon points="32,61.5 34.2,56.8 29.8,56.8"/>
+    <polygon points="2.5,32 7.2,29.8 7.2,34.2"/>
+    <polygon points="61.5,32 56.8,29.8 56.8,34.2"/>
+  </g>
+</svg>
