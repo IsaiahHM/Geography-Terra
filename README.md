@@ -11,6 +11,7 @@ An Age-of-Exploration geography game featuring an interactive 3D orthographic an
   - **Solo**: Choose continent/global scope, question topics, and difficulty, with a 5-second reading countdown before the 30-second timer starts.
   - **Group Multiplayer**: Host or join via a 6-character room code, choose *Same for All* or *Different Each* questions, optionally host in Leaderboard-Only display mode, and advance in lockstep once all players answer.
 - **Endless Question Bank & Live Gemini AI**: Tracks seen questions in `localStorage`, procedurally synthesizes fresh questions when needed, and optionally generates live unique questions via Gemini 2.5 Flash across Solo, Daily Challenge (cached once per day on the server), and Group Mode.
+- **Explorer's Passport & Daily Streak**: Tracks consecutive Daily Challenge streaks, stamps all 195 sovereign countries as you answer them correctly (`✦ New Passport Stamp!`), and shows cross-mode accuracy by continent and question topic with a filterable 195-country atlas.
 
 ## Running Locally
 

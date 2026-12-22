@@ -148,6 +148,11 @@
           <span class="points-label">Points</span>
           <span class="points-value"><strong id="points-num">0</strong></span>
         </div>
+        <button id="btn-hud-passport" class="btn-icon-text btn-hud-passport" type="button" title="Open Explorer’s Passport & Stats">
+          <span aria-hidden="true">📖</span>
+          <span>Passport</span>
+          <span id="hud-passport-count" class="hud-passport-count">0/195</span>
+        </button>
         <button id="btn-sound" class="btn-icon" type="button" title="Toggle expedition sounds" aria-pressed="true">
           <span id="sound-icon" aria-hidden="true">🔊</span>
         </button>
@@ -191,10 +196,17 @@
           <div class="title-block">
             <div class="title-top-row">
               <p class="eyebrow">Anno Domini • Grand Cartographic Challenge</p>
-              <button id="btn-open-ai-modal" class="btn-ai-pill" type="button" title="Configure Never-Repeat & Live AI Question Bank">
-                <span aria-hidden="true">✨</span>
-                <span id="ai-pill-label">Endless Bank</span>
-              </button>
+              <div class="title-pill-group">
+                <button id="btn-open-passport" class="btn-passport-pill" type="button" title="View Explorer’s Passport, Daily Streak & 195-Country Stamps">
+                  <span aria-hidden="true">📖</span>
+                  <span>Passport</span>
+                  <span id="menu-passport-count" class="pill-mini-count">0/195</span>
+                </button>
+                <button id="btn-open-ai-modal" class="btn-ai-pill" type="button" title="Configure Never-Repeat & Live AI Question Bank">
+                  <span aria-hidden="true">✨</span>
+                  <span id="ai-pill-label">Endless Bank</span>
+                </button>
+              </div>
             </div>
             <h1 class="game-title">Terra Incognita</h1>
             <p class="game-subtitle">
@@ -242,6 +254,7 @@
             <div class="daily-charter">
               <div class="daily-charter-header">
                 <span class="daily-date-pill" id="daily-date-label">Today's Voyage</span>
+                <span class="daily-streak-badge" id="daily-streak-badge" title="Consecutive days completing the Daily Challenge">🔥 0-Day Streak</span>
               </div>
               <h2 class="daily-charter-title">The Global Daily Voyage</h2>
               <p class="daily-charter-copy">
@@ -699,6 +712,7 @@
             <div class="feedback-header">
               <span class="wax-stamp" id="feedback-stamp">CHARTED TRUE</span>
               <span class="feedback-points-pill" id="feedback-points">+100 pts</span>
+              <span class="passport-stamp-badge hidden" id="feedback-new-stamp">✦ New Passport Stamp!</span>
               <span class="feedback-summary" id="feedback-summary">Well navigated, explorer!</span>
             </div>
             <p class="feedback-note" id="feedback-note"></p>
@@ -988,6 +1002,103 @@
     </div>
   </div>
 
+  <!-- Explorer's Passport & Daily Streak Modal -->
+  <div id="passport-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passport-modal-title">
+    <div class="cartouche-card modal-card passport-modal-card">
+      <div class="card-corner tl"></div>
+      <div class="card-corner tr"></div>
+      <div class="card-corner bl"></div>
+      <div class="card-corner br"></div>
+
+      <div class="modal-header passport-modal-header">
+        <div>
+          <p class="passport-eyebrow">Royal Cartographic Ledger</p>
+          <h2 id="passport-modal-title" class="modal-title">📖 Explorer’s Passport</h2>
+        </div>
+        <button id="btn-close-passport" class="btn-icon" type="button" aria-label="Close Explorer’s Passport">✕</button>
+      </div>
+
+      <!-- Top KPI Stat Strip -->
+      <div class="passport-kpi-grid">
+        <div class="passport-kpi-tile is-streak">
+          <span class="kpi-label">Daily Streak</span>
+          <strong id="pp-current-streak" class="kpi-value">🔥 0</strong>
+          <span id="pp-best-streak" class="kpi-sub">Best: 0 days</span>
+        </div>
+        <div class="passport-kpi-tile is-stamps">
+          <span class="kpi-label">Countries Stamped</span>
+          <strong id="pp-stamped-count" class="kpi-value">0 / 195</strong>
+          <span id="pp-stamped-pct" class="kpi-sub">0% of sovereign world</span>
+        </div>
+        <div class="passport-kpi-tile">
+          <span class="kpi-label">Overall Accuracy</span>
+          <strong id="pp-overall-acc" class="kpi-value">—</strong>
+          <span id="pp-total-voyages" class="kpi-sub">0 voyages completed</span>
+        </div>
+        <div class="passport-kpi-tile">
+          <span class="kpi-label">Best Daily</span>
+          <strong id="pp-best-daily" class="kpi-value">—</strong>
+          <span id="pp-avg-daily" class="kpi-sub">Avg: —</span>
+        </div>
+        <div class="passport-kpi-tile">
+          <span class="kpi-label">Avg Ocean Crossing</span>
+          <strong id="pp-avg-ocean" class="kpi-value">⛵ —</strong>
+          <span id="pp-daily-count" class="kpi-sub">0 daily voyages</span>
+        </div>
+      </div>
+
+      <!-- Passport Section Switcher -->
+      <div class="passport-tabs" role="tablist" aria-label="Passport sections">
+        <button id="pp-tab-overview" class="passport-tab selected" type="button" role="tab" aria-selected="true" data-pp-tab="overview">
+          Continent &amp; Topic Stats
+        </button>
+        <button id="pp-tab-atlas" class="passport-tab" type="button" role="tab" aria-selected="false" data-pp-tab="atlas">
+          195-Country Atlas
+        </button>
+      </div>
+
+      <!-- Tab 1: Continent Progress & Topic Accuracy -->
+      <div id="pp-pane-overview" class="passport-pane">
+        <div class="passport-section">
+          <h3 class="passport-section-title">Continents Stamped &amp; Accuracy</h3>
+          <div id="pp-continent-bars" class="passport-bars-list"></div>
+        </div>
+        <div class="passport-section">
+          <h3 class="passport-section-title">Accuracy by Question Topic</h3>
+          <div id="pp-topic-bars" class="passport-bars-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Filterable 195-Country Atlas -->
+      <div id="pp-pane-atlas" class="passport-pane hidden">
+        <div class="passport-atlas-controls">
+          <select id="pp-filter-continent" class="parchment-select" aria-label="Filter by continent">
+            <option value="ALL">All Continents (195)</option>
+            <option value="Africa">Africa</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+          <div class="pp-status-filter" role="group" aria-label="Filter by stamp status">
+            <button type="button" class="pp-filter-btn selected" data-pp-status="all">All</button>
+            <button type="button" class="pp-filter-btn" data-pp-status="stamped">Stamped</button>
+            <button type="button" class="pp-filter-btn" data-pp-status="unstamped">Unstamped</button>
+          </div>
+          <input id="pp-filter-search" class="parchment-input pp-search-input" type="search" placeholder="Search country…" autocomplete="off" />
+        </div>
+        <div id="pp-atlas-meta" class="pp-atlas-meta">Showing 195 of 195 countries</div>
+        <div id="pp-atlas-grid" class="passport-atlas-grid"></div>
+      </div>
+
+      <div class="modal-actions passport-footer-actions">
+        <button id="btn-reset-passport" class="btn-parchment-secondary btn-danger-subtle" type="button">Reset Passport</button>
+        <button id="btn-done-passport" class="btn-wax-primary" type="button">Close Passport</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Local Self-Contained Libraries & Data -->
   <script src="lib/d3-array.min.js"></script>
   <script src="lib/d3-geo.min.js"></script>
@@ -999,6 +1110,7 @@
   <script src="data/all-195-countries.js"></script>
   <script src="data/world-bank-builder.js"></script>
   <script src="js/question-engine.js"></script>
+  <script src="js/passport.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/globe.js"></script>
   <script src="js/game.js"></script>

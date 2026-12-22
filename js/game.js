@@ -191,8 +191,36 @@
       this.feedbackBox = document.getElementById('feedback-box');
       this.feedbackStamp = document.getElementById('feedback-stamp');
       this.feedbackPoints = document.getElementById('feedback-points');
+      this.feedbackNewStamp = document.getElementById('feedback-new-stamp');
       this.feedbackSummary = document.getElementById('feedback-summary');
       this.feedbackNote = document.getElementById('feedback-note');
+
+      // Explorer's Passport & Daily Streak controls
+      this.btnOpenPassport = document.getElementById('btn-open-passport');
+      this.btnHudPassport = document.getElementById('btn-hud-passport');
+      this.menuPassportCount = document.getElementById('menu-passport-count');
+      this.hudPassportCount = document.getElementById('hud-passport-count');
+      this.dailyStreakBadge = document.getElementById('daily-streak-badge');
+      this.passportModal = document.getElementById('passport-modal');
+      this.ppCurrentStreak = document.getElementById('pp-current-streak');
+      this.ppBestStreak = document.getElementById('pp-best-streak');
+      this.ppStampedCount = document.getElementById('pp-stamped-count');
+      this.ppStampedPct = document.getElementById('pp-stamped-pct');
+      this.ppOverallAcc = document.getElementById('pp-overall-acc');
+      this.ppTotalVoyages = document.getElementById('pp-total-voyages');
+      this.ppBestDaily = document.getElementById('pp-best-daily');
+      this.ppAvgDaily = document.getElementById('pp-avg-daily');
+      this.ppAvgOcean = document.getElementById('pp-avg-ocean');
+      this.ppDailyCount = document.getElementById('pp-daily-count');
+      this.ppPaneOverview = document.getElementById('pp-pane-overview');
+      this.ppPaneAtlas = document.getElementById('pp-pane-atlas');
+      this.ppContinentBars = document.getElementById('pp-continent-bars');
+      this.ppTopicBars = document.getElementById('pp-topic-bars');
+      this.ppFilterContinent = document.getElementById('pp-filter-continent');
+      this.ppFilterSearch = document.getElementById('pp-filter-search');
+      this.ppAtlasMeta = document.getElementById('pp-atlas-meta');
+      this.ppAtlasGrid = document.getElementById('pp-atlas-grid');
+      this.passportAtlasStatus = 'all';
       this.btnNext = document.getElementById('btn-next');
       this.btnNextLabel = document.getElementById('btn-next-label');
 
@@ -322,6 +350,7 @@
       this._renderTopicSelection();
       this._refreshDailyUI();
       this._refreshAiPill();
+      this._refreshPassportBadges();
       this._selectMode('daily', false);
 
       // Keep midnight countdown ticking cleanly for Daily Challenge
@@ -473,6 +502,7 @@
             );
           }
           this._refreshAiPill();
+      this._refreshPassportBadges();
           this._closeAiModal();
         });
       }
@@ -483,6 +513,57 @@
             window.QuestionEngine.history.clear();
             if (this.aiSeenCountEl) this.aiSeenCountEl.textContent = '0';
           }
+        });
+      }
+
+      // Explorer's Passport modal wiring
+      if (this.btnOpenPassport) {
+        this.btnOpenPassport.addEventListener('click', () => this._openPassportModal());
+      }
+      if (this.btnHudPassport) {
+        this.btnHudPassport.addEventListener('click', () => this._openPassportModal());
+      }
+      const btnClosePassport = document.getElementById('btn-close-passport');
+      const btnDonePassport = document.getElementById('btn-done-passport');
+      if (btnClosePassport) btnClosePassport.addEventListener('click', () => this._closePassportModal());
+      if (btnDonePassport) btnDonePassport.addEventListener('click', () => this._closePassportModal());
+      if (this.passportModal) {
+        this.passportModal.addEventListener('click', (e) => {
+          if (e.target === this.passportModal) this._closePassportModal();
+        });
+      }
+      document.querySelectorAll('.passport-tab').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          this._setPassportTab(tabBtn.getAttribute('data-pp-tab') || 'overview');
+        });
+      });
+      if (this.ppFilterContinent) {
+        this.ppFilterContinent.addEventListener('change', () => this._renderPassportAtlas());
+      }
+      if (this.ppFilterSearch) {
+        this.ppFilterSearch.addEventListener('input', () => this._renderPassportAtlas());
+      }
+      document.querySelectorAll('.pp-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.passportAtlasStatus = btn.getAttribute('data-pp-status') || 'all';
+          document.querySelectorAll('.pp-filter-btn').forEach((b) => {
+            b.classList.toggle('selected', b === btn);
+          });
+          this._renderPassportAtlas();
+        });
+      });
+      const btnResetPassport = document.getElementById('btn-reset-passport');
+      if (btnResetPassport) {
+        btnResetPassport.addEventListener('click', () => {
+          const ok = window.confirm(
+            'Reset your Explorer’s Passport? This clears all stamped countries, streaks, and accuracy stats in this browser.'
+          );
+          if (!ok) return;
+          if (window.ExplorerPassport) {
+            window.ExplorerPassport.reset();
+          }
+          this._refreshPassportBadges();
+          this._renderPassportModal();
         });
       }
 
@@ -766,6 +847,8 @@
         this.dailyTabBadge.textContent = '1 / Day';
         this.dailyTabBadge.classList.remove('is-done');
       }
+
+      this._refreshPassportBadges();
     }
 
     _tickDailyCountdown() {
@@ -787,9 +870,11 @@
       }).join('');
 
       const stats = (record && record.dailyStats) || this.latestDailyStats || computeLocalDailyStats(todayKey, pts);
+      const streak = window.ExplorerPassport ? window.ExplorerPassport.getEffectiveCurrentStreak(todayKey) : 0;
+      const streakText = streak > 0 ? ` • 🔥 ${streak}-Day Streak` : '';
       const shareText =
         `🧭 Terra Incognita — Daily Voyage (${formatDailyDate(todayKey)})\n` +
-        `Score: ${score} / ${TOTAL_QUESTIONS} • ${pts} / 700 pts (⛵ ${stats.percentile}% across the ocean)\n` +
+        `Score: ${score} / ${TOTAL_QUESTIONS} • ${pts} / 700 pts (⛵ ${stats.percentile}% across the ocean${streakText})\n` +
         `${squares}`;
 
       const prevText = labelTarget.textContent;
@@ -836,6 +921,163 @@
       if (this.aiPillLabel) {
         this.aiPillLabel.textContent = aiActive ? 'AI Bank Active' : 'Endless Bank';
       }
+    }
+
+    _refreshPassportBadges() {
+      const pp = window.ExplorerPassport;
+      if (!pp) return;
+      const todayKey = getTodayKey();
+      const summary = pp.getSummary(todayKey);
+      const countLabel = `${summary.stampedCount}/${summary.totalSovereign}`;
+
+      if (this.menuPassportCount) this.menuPassportCount.textContent = countLabel;
+      if (this.hudPassportCount) this.hudPassportCount.textContent = countLabel;
+
+      if (this.dailyStreakBadge) {
+        const s = summary.currentStreak;
+        this.dailyStreakBadge.textContent = s === 1 ? '🔥 1-Day Streak' : `🔥 ${s}-Day Streak`;
+        this.dailyStreakBadge.classList.toggle('has-streak', s > 0);
+      }
+    }
+
+    _openPassportModal() {
+      if (!this.passportModal) return;
+      this._renderPassportModal();
+      this.passportModal.classList.remove('hidden');
+    }
+
+    _closePassportModal() {
+      if (this.passportModal) this.passportModal.classList.add('hidden');
+    }
+
+    _setPassportTab(tabName) {
+      const isAtlas = tabName === 'atlas';
+      document.querySelectorAll('.passport-tab').forEach((btn) => {
+        const active = (btn.getAttribute('data-pp-tab') === tabName);
+        btn.classList.toggle('selected', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      if (this.ppPaneOverview) this.ppPaneOverview.classList.toggle('hidden', isAtlas);
+      if (this.ppPaneAtlas) this.ppPaneAtlas.classList.toggle('hidden', !isAtlas);
+      if (isAtlas) this._renderPassportAtlas();
+    }
+
+    _renderPassportModal() {
+      const pp = window.ExplorerPassport;
+      if (!pp) return;
+      const summary = pp.getSummary(getTodayKey());
+
+      if (this.ppCurrentStreak) {
+        this.ppCurrentStreak.textContent = `🔥 ${summary.currentStreak}`;
+      }
+      if (this.ppBestStreak) {
+        this.ppBestStreak.textContent = `Best: ${summary.bestStreak} ${summary.bestStreak === 1 ? 'day' : 'days'}`;
+      }
+      if (this.ppStampedCount) {
+        this.ppStampedCount.textContent = `${summary.stampedCount} / ${summary.totalSovereign}`;
+      }
+      if (this.ppStampedPct) {
+        const pct = summary.totalSovereign > 0 ? Math.round((summary.stampedCount / summary.totalSovereign) * 100) : 0;
+        this.ppStampedPct.textContent = `${pct}% of sovereign world`;
+      }
+      if (this.ppOverallAcc) {
+        this.ppOverallAcc.textContent = summary.overallAccuracy !== null ? `${summary.overallAccuracy}%` : '—';
+      }
+      if (this.ppTotalVoyages) {
+        this.ppTotalVoyages.textContent = `${summary.totalVoyages} ${summary.totalVoyages === 1 ? 'voyage' : 'voyages'} (${summary.totalCorrect}/${summary.totalAnswers})`;
+      }
+      if (this.ppBestDaily) {
+        this.ppBestDaily.textContent = summary.bestDailyPoints !== null ? `${summary.bestDailyPoints} / 700` : '—';
+      }
+      if (this.ppAvgDaily) {
+        this.ppAvgDaily.textContent = summary.avgDailyPoints !== null ? `Avg: ${summary.avgDailyPoints} pts` : 'Avg: —';
+      }
+      if (this.ppAvgOcean) {
+        this.ppAvgOcean.textContent = summary.avgOceanPct !== null ? `⛵ ${summary.avgOceanPct}%` : '⛵ —';
+      }
+      if (this.ppDailyCount) {
+        this.ppDailyCount.textContent = `${summary.dailyCompletedCount} daily ${summary.dailyCompletedCount === 1 ? 'voyage' : 'voyages'}`;
+      }
+
+      if (this.ppContinentBars) {
+        this.ppContinentBars.innerHTML = '';
+        summary.continents.forEach((c) => {
+          const row = document.createElement('div');
+          row.className = 'pp-bar-row';
+          const accStr = c.accuracy !== null ? ` • Accuracy ${c.accuracy}% (${c.correct}/${c.answered})` : '';
+          row.innerHTML = `
+            <div class="pp-bar-top">
+              <span class="pp-bar-name"></span>
+              <span class="pp-bar-meta"></span>
+            </div>
+            <div class="pp-bar-track"><div class="pp-bar-fill" style="width:${c.pct}%"></div></div>
+          `;
+          row.querySelector('.pp-bar-name').textContent = c.continent;
+          row.querySelector('.pp-bar-meta').textContent = `${c.stamped} / ${c.total} stamped (${c.pct}%)${accStr}`;
+          this.ppContinentBars.appendChild(row);
+        });
+      }
+
+      if (this.ppTopicBars) {
+        this.ppTopicBars.innerHTML = '';
+        summary.topics.forEach((t) => {
+          const row = document.createElement('div');
+          row.className = 'pp-bar-row';
+          const widthPct = t.accuracy !== null ? t.accuracy : 0;
+          const metaStr = t.accuracy !== null ? `${t.accuracy}% (${t.correct} / ${t.answered})` : 'No answers yet';
+          row.innerHTML = `
+            <div class="pp-bar-top">
+              <span class="pp-bar-name"></span>
+              <span class="pp-bar-meta"></span>
+            </div>
+            <div class="pp-bar-track"><div class="pp-bar-fill is-topic" style="width:${widthPct}%"></div></div>
+          `;
+          row.querySelector('.pp-bar-name').textContent = t.label;
+          row.querySelector('.pp-bar-meta').textContent = metaStr;
+          this.ppTopicBars.appendChild(row);
+        });
+      }
+
+      this._renderPassportAtlas();
+    }
+
+    _renderPassportAtlas() {
+      const pp = window.ExplorerPassport;
+      if (!pp || !this.ppAtlasGrid) return;
+      const summary = pp.getSummary(getTodayKey());
+      const contFilter = this.ppFilterContinent ? this.ppFilterContinent.value : 'ALL';
+      const searchQ = (this.ppFilterSearch ? this.ppFilterSearch.value : '').trim().toLowerCase();
+      const statusFilter = this.passportAtlasStatus || 'all';
+
+      const filtered = summary.atlas.filter((item) => {
+        if (contFilter !== 'ALL' && item.continent !== contFilter) return false;
+        if (statusFilter === 'stamped' && !item.isStamped) return false;
+        if (statusFilter === 'unstamped' && item.isStamped) return false;
+        if (searchQ && !item.country.toLowerCase().includes(searchQ) && !item.continent.toLowerCase().includes(searchQ)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (this.ppAtlasMeta) {
+        const stampedInView = filtered.filter((i) => i.isStamped).length;
+        this.ppAtlasMeta.textContent = `Showing ${filtered.length} of ${summary.totalSovereign} countries (${stampedInView} stamped in view)`;
+      }
+
+      this.ppAtlasGrid.innerHTML = '';
+      filtered.forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = `pp-country-chip${item.isStamped ? ' is-stamped' : ''}`;
+        chip.title = `${item.country} (${item.continent})${item.isStamped ? ' — Stamped!' : ' — Uncharted'}`;
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = item.country;
+        const sealSpan = document.createElement('span');
+        sealSpan.className = 'pp-chip-seal';
+        sealSpan.textContent = item.isStamped ? '✦' : '○';
+        chip.appendChild(nameSpan);
+        chip.appendChild(sealSpan);
+        this.ppAtlasGrid.appendChild(chip);
+      });
     }
 
     _selectRegion(region, animateGlobe) {
@@ -1360,6 +1602,10 @@
       }
 
       this.latestDailyStats = stats;
+      if (window.ExplorerPassport && stats && typeof stats.percentile === 'number') {
+        window.ExplorerPassport.recordDailyOceanPct(dateKey, stats.percentile);
+        this._refreshPassportBadges();
+      }
       if (this.state !== 'summary' || this.activeMode !== 'daily') return;
       this._animateOceanCrossing(stats);
     }
@@ -1644,12 +1890,28 @@
         }
       });
 
+      // Record in Explorer's Passport (195-country stamp + accuracy)
+      let isNewPassportStamp = false;
+      if (window.ExplorerPassport) {
+        const stampRes = window.ExplorerPassport.recordAnswer({
+          country: stop.destination.country,
+          continent: stop.destination.continent,
+          topic: stop.type || stop.topic,
+          isCorrect,
+        });
+        isNewPassportStamp = Boolean(stampRes && stampRes.isNewStamp);
+        this._refreshPassportBadges();
+      }
+
       // Reveal Cartographer's Feedback Box
       this.feedbackBox.classList.remove('hidden', 'correct', 'wrong');
       this.feedbackBox.classList.add(isCorrect ? 'correct' : 'wrong');
       this.feedbackStamp.textContent = isCorrect ? 'CHARTED TRUE' : 'OFF COURSE';
       if (this.feedbackPoints) {
         this.feedbackPoints.textContent = `+${earnedPoints} pts`;
+      }
+      if (this.feedbackNewStamp) {
+        this.feedbackNewStamp.classList.toggle('hidden', !isNewPassportStamp);
       }
       this.feedbackSummary.textContent = isCorrect
         ? (this.inReadingPhase
@@ -1705,11 +1967,24 @@
         }
       });
 
+      if (window.ExplorerPassport) {
+        window.ExplorerPassport.recordAnswer({
+          country: stop.destination.country,
+          continent: stop.destination.continent,
+          topic: stop.type || stop.topic,
+          isCorrect: false,
+        });
+        this._refreshPassportBadges();
+      }
+
       this.feedbackBox.classList.remove('hidden', 'correct', 'wrong');
       this.feedbackBox.classList.add('wrong');
       this.feedbackStamp.textContent = 'TIME EXPIRED';
       if (this.feedbackPoints) {
         this.feedbackPoints.textContent = '+0 pts';
+      }
+      if (this.feedbackNewStamp) {
+        this.feedbackNewStamp.classList.add('hidden');
       }
       this.feedbackSummary.textContent = `Out of time! Correct answer: ${stop.choices[stop.correctIndex]}`;
       this.feedbackNote.textContent = stop.note;
@@ -1869,6 +2144,16 @@
 
     async _showSummary(token) {
       this._persistDailyProgress(true);
+      const isSpectator = Boolean(this.activeMode === 'group' && this.groupSession && this.groupSession.isSpectator);
+      if (window.ExplorerPassport && !isSpectator) {
+        window.ExplorerPassport.recordVoyageComplete({
+          mode: this.activeMode,
+          dateKey: this.activeDailyDateKey,
+          score: this.score,
+          totalPoints: this.totalPoints,
+        });
+        this._refreshPassportBadges();
+      }
 
       this._setAppState('spinning');
       this.navStepTag.textContent = 'EXPEDITION COMPLETE';
