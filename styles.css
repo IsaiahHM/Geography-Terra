@@ -3401,3 +3401,22 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   SUBTLE COPYRIGHT FOOTER
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 6px 12px 10px;
+  font-family: var(--font-heading);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(58, 33, 16, 0.72);
+  pointer-events: none;
+  user-select: none;
+}
